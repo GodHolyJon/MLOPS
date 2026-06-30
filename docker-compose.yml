@@ -1,0 +1,7 @@
+services:
+  cancer-api:
+    build: .
+    image: cancer-api
+    container_name: cancer-api
+    ports:
+      - "8000:8000"
