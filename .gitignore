@@ -7,6 +7,4 @@ venv/
 mlruns/
 mlflow.db
 
-*.pkl
-
 .DS_Store
