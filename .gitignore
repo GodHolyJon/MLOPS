@@ -1,10 +1,11 @@
+
+# Python
 __pycache__/
 *.pyc
 
-.venv/
-venv/
-
+# MLflow
 mlruns/
 mlflow.db
 
+# macOS
 .DS_Store
