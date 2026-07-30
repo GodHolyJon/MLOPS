@@ -16,7 +16,7 @@ class PredictionRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Cancer prediction API is running"}
+    return {"message": "Cancer prediction API version 2 is running"}
 
 
 @app.get("/health")

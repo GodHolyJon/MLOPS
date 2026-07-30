@@ -1,271 +1,116 @@
-# End-to-End MLOps Breast Cancer Prediction API
-
-## Project Highlights
-
-- End-to-end MLOps workflow
-- Random Forest machine learning model
-- REST API with FastAPI
-- MLflow experiment tracking
-- Docker containerization
-- GitHub Actions CI/CD
-
-An end-to-end Machine Learning Operations (MLOps) project that trains, deploys, containerizes, and automatically tests a breast cancer prediction model.
-
-## Key Skills Demonstrated
-
-- Machine Learning model development
-- REST API design with FastAPI
-- Experiment tracking with MLflow
-- Docker containerization
-- CI/CD with GitHub Actions
-- Version control with Git
-- API testing and health monitoring
+# Breast Cancer Prediction API (MLOps)
 
 ## Project Overview
 
-This project predicts whether a breast tumor is malignant or benign using a Random Forest machine learning model trained on the Scikit-learn Breast Cancer dataset.
+This project demonstrates an end-to-end MLOps workflow for deploying a machine learning model into production. It includes model training, a FastAPI REST API, containerization with Docker, CI/CD using GitHub Actions, and deployment to Kubernetes with health monitoring and automated testing.
 
-The goal of the project was to learn the complete MLOps lifecycle, including:
+## Features
 
-- Training a machine learning model
-- Tracking experiments with MLflow
-- Serving predictions with FastAPI
-- Containerizing the application with Docker
-- Automating builds and tests using GitHub Actions
+- Machine learning prediction using Scikit-Learn
+- REST API built with FastAPI
+- Interactive Swagger API documentation
+- Docker containerization
+- Docker Compose support
+- MLflow experiment tracking
+- GitHub Actions CI pipeline
+- Kubernetes deployment
+- Rolling updates and rollback
+- Readiness and liveness probes
+- ConfigMap-based configuration
+- Resource requests and limits
+- Automated API testing with Pytest
 
-## Technologies Used
+## Technology Stack
 
-### Programming Language
+| Category | Technology |
+|----------|------------|
+| Language | Python 3.13 |
+| Machine Learning | Scikit-Learn |
+| API Framework | FastAPI |
+| Experiment Tracking | MLflow |
+| Containerization | Docker |
+| Orchestration | Kubernetes |
+| CI/CD | GitHub Actions |
+| Testing | Pytest |
+| Version Control | Git |
+| Container Registry | Docker Hub |
 
-- Python 3.13
+## Architecture
 
-### Machine Learning
+## Architecture
 
-- Scikit-learn
-- Random Forest Classifier
-- Joblib
+![MLOps Architecture](images/mlops-architecture.png)
 
-### API Development
+The workflow begins with model training and experiment tracking. The trained model is served through FastAPI, packaged as a Docker image, tested through GitHub Actions, distributed through Docker Hub, and deployed to Kubernetes with scaling, configuration management, and health monitoring.
 
-- FastAPI
-- Pydantic
-- Uvicorn
-
-### MLOps
-
-- MLflow
-- Docker
-- Docker Compose
-- GitHub Actions
-
-### Version Control
-
-- Git
-- GitHub
+The workflow begins with training and saving the machine learning model. FastAPI loads the saved model and exposes prediction and health-check endpoints. Docker packages the application and its dependencies, GitHub Actions runs automated tests, and Kubernetes manages deployment, scaling, rolling updates, health monitoring, and runtime configuration.
 
 ## Project Structure
 
 ```text
 MLOPS/
-│
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
-│
-├── app.py
-├── train_model.py
-├── cancer_model.pkl
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── mlruns/
+├── images/
+├── k8s/
+│   ├── configmap.yaml
+│   ├── deployment.yaml
+│   └── service.yaml
 ├── tests/
+│   └── test_app.py
+├── app.py
+├── cancer_model.pkl
+├── docker-compose.yml
+├── Dockerfile
+├── README.md
+├── requirements.txt
+└── train_model.py
 ```
+## Quick Start
 
-## Architecture
-
-```text
-                   Training
-                      │
-                      ▼
-          Random Forest Model
-                      │
-          Save cancer_model.pkl
-                      │
-                      ▼
-              FastAPI Application
-              ┌────────┴────────┐
-              ▼                 ▼
-         /predict           /health
-              │
-              ▼
-         JSON Response
-              │
-              ▼
-        Docker Container
-              │
-              ▼
-      GitHub Actions (CI)
-              │
-              ▼
-      Automated Build & Test
-```
-
-## Lessons Learned
-
-Building this project gave me hands-on experience with:
-
-- Developing REST APIs with FastAPI
-- Tracking machine learning experiments with MLflow
-- Containerizing applications using Docker
-- Automating builds with GitHub Actions
-- Using Git for version control and collaboration
-
-## API Endpoints
-
-### Home
-
-**GET /**
-
-Returns a welcome message indicating the API is running.
-
-Example Response
-
-```json
-{
-  "message": "Cancer prediction API is running"
-}
-```
-
----
-
-### Health Check
-
-**GET /health**
-
-Checks whether the API and machine learning model are available.
-
-Example Response
-
-```json
-{
-  "status": "ok",
-  "service": "cancer-api",
-  "model_loaded": true
-}
-```
-
----
-
-### Prediction
-
-**POST /predict**
-
-Predicts whether a breast tumor is malignant or benign.
-
-Example Request
-
-```json
-{
-  "features": [
-    17.99,
-    10.38,
-    122.8,
-    1001,
-    0.1184,
-    0.2776,
-    0.3001,
-    0.1471,
-    0.2419,
-    0.07871,
-    1.095,
-    0.9053,
-    8.589,
-    153.4,
-    0.006399,
-    0.04904,
-    0.05373,
-    0.01587,
-    0.03003,
-    0.006193,
-    25.38,
-    17.33,
-    184.6,
-    2019,
-    0.1622,
-    0.6656,
-    0.7119,
-    0.2654,
-    0.4601,
-    0.1189
-  ]
-}
-```
-
-Example Response
-
-```json
-{
-  "prediction": 0,
-  "diagnosis": "Malignant"
-}
-```
-
-### Swagger UI
-
-The API can be explored and tested interactively using Swagger.
-
-![Swagger UI](images/swagger-ui.png)
-
-## MLflow Experiment Tracking
-
-MLflow is used to record training runs, model parameters, and evaluation metrics.
-
-![MLflow](images/mlflow-experiments.png)
-
-## Running the Project
-
-### Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/GodHolyJon/MLOPS.git
 cd MLOPS
 ```
 
-### Install dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Start the API
+### Run the API
 
 ```bash
 uvicorn app:app --reload
 ```
 
-Open your browser:
+The API will be available at:
+
+```
+http://127.0.0.1:8000
+```
+
+Swagger documentation:
 
 ```
 http://127.0.0.1:8000/docs
 ```
 
-Swagger UI will open automatically.
-
 ---
 
-### Run with Docker
+## Running with Docker
 
-Build
+Build the Docker image:
 
 ```bash
 docker build -t cancer-api .
 ```
 
-Run
+Run the container:
 
 ```bash
 docker run -p 8000:8000 cancer-api
@@ -273,55 +118,181 @@ docker run -p 8000:8000 cancer-api
 
 ---
 
-### Run with Docker Compose
+## Running with Docker Compose
 
 ```bash
-docker compose up
+docker compose up --build
 ```
-## Containerization
 
-The application is packaged into a Docker container for consistent deployment across environments.
+---
 
-![Docker](images/docker-desktop.png)
+## Deploying to Kubernetes
 
-## Continuous Integration
+Apply the Kubernetes manifests:
 
-Every push to the main branch automatically:
+```bash
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+```
 
-- Installs Python
-- Installs project dependencies
-- Builds the Docker image
-- Verifies the project
+Verify the deployment:
+
+```bash
+kubectl get pods
+kubectl get deployments
+kubectl get services
+```
+
+Port-forward the service:
+
+```bash
+kubectl port-forward service/cancer-api-service 8000:8000
+```
+---
+
+# API Examples
+
+## Health Check
+
+**Request**
+
+```http
+GET /health
+```
+
+**Response**
+
+```json
+{
+    "status": "ok",
+    "service": "cancer-api",
+    "model_loaded": true
+}
+```
+
+---
+
+## Breast Cancer Prediction
+
+**Request**
+
+```http
+POST /predict
+```
+
+**Example Request Body**
+
+```json
+{
+  "features": [
+    14.2,
+    20.1,
+    92.0,
+    600.0,
+    0.10,
+    0.12,
+    0.10,
+    0.06,
+    0.18,
+    0.06,
+    0.50,
+    1.20,
+    3.50,
+    40.0,
+    0.006,
+    0.03,
+    0.04,
+    0.015,
+    0.020,
+    0.004,
+    16.0,
+    25.0,
+    105.0,
+    750.0,
+    0.14,
+    0.30,
+    0.35,
+    0.12,
+    0.25,
+    0.08
+  ]
+}
+```
+
+**Example Response**
+
+```json
+{
+    "prediction": 1
+}
+```
+
+---
+
+# Testing
+
+Run the automated test suite:
+
+```bash
+python3 -m pytest -v
+```
+
+Example output:
+
+```text
+============================= test session starts ==============================
+tests/test_app.py::test_health_endpoint PASSED
+tests/test_app.py::test_prediction_endpoint PASSED
+
+============================== 2 passed ==============================
+```
+
+The automated tests verify:
+
+- Health endpoint availability
+- Model loading
+- Prediction endpoint functionality
+- API response structure
+
+---
+
+# Continuous Integration
+
+Every push or pull request automatically triggers the GitHub Actions pipeline, which:
+
+1. Checks out the repository
+2. Installs project dependencies
+3. Executes the automated Pytest suite
+4. Builds the project successfully before deployment
+
+This helps ensure code quality and catches regressions before deployment.
+# Screenshots
+
+## Swagger UI
+
+![Swagger UI](images/swagger-ui.png)
+
+---
+
+## MLflow Experiment Tracking
+
+![MLflow Experiments](images/mlflow-experiments.png)
+
+---
+
+## GitHub Actions CI Pipeline
 
 ![GitHub Actions](images/github-actions-success.png)
 
-## Lessons Learned
+---
 
-Building this project helped me gain practical experience with:
+## Docker Desktop
 
-- Train and save machine learning models using Scikit-learn
-- Build REST APIs with FastAPI
-- Track experiments and model metrics with MLflow
-- Containerize applications using Docker and Docker Compose
-- Use Git and GitHub for version control
-- Create CI pipelines with GitHub Actions
-- Troubleshoot merge conflicts, Docker issues, and deployment workflows
+![Docker Desktop](images/docker-desktop.png)
 
-## Future Improvements
+---
 
-This project can be expanded in several ways:
+## Kubernetes Deployment
 
-- Deploy the API to a cloud platform (Azure, AWS, or Google Cloud)
-- Use Kubernetes for container orchestration
-- Implement automated model retraining
-- Add model versioning using the MLflow Model Registry
-- Add API authentication and authorization
-- Monitor application and model performance
-- Add comprehensive automated tests with pytest
-- Create a web-based front end for predictions
-
-## Author
-
-**Jon Evans**
-
-This project was created as part of my Machine Learning Engineering and MLOps learning journey to gain hands-on experience with modern machine learning deployment practices.
+![Kubernetes Pods](images/kubernetes-pods.png)

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: cancer-api-config
+
+data:
+  LOG_LEVEL: "INFO"
